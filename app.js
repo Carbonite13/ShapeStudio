@@ -10,6 +10,7 @@ import {
   savePresetsMap,
 } from "./core/storage.js";
 import { downloadSVG, downloadRaster, copyPNGToClipboard } from "./core/exporter.js";
+import { createSmoothSlider } from "./core/slider.js";
 
 const patternSelect = document.getElementById("pattern-select");
 const presetSelect = document.getElementById("preset-select");
@@ -23,8 +24,10 @@ const btnExportToggle = document.getElementById("btn-export-toggle");
 const btnCopyPng = document.getElementById("btn-copy-png");
 const fileExtLabel = document.getElementById("file-ext-label");
 const exportScaleEl = document.getElementById("export-scale");
+
 let exportFormat = "svg";
 let exportScale = 2;
+let sliderInstances = {};
 
 createDropdown(document.getElementById("export-format"), {
   options: [
@@ -423,25 +426,31 @@ function buildControls(key, initialValues = {}) {
         markAsCustom();
         render();
       });
-    } else {
+    }
+    else {
       group.innerHTML = `
         <div class="control-header">
           <label for="param-${p.id}">${p.label}</label>
           <span class="val" id="val-${p.id}">${state[p.id]}</span>
         </div>
-        <input type="range" id="param-${p.id}" min="${p.min}" max="${p.max}" step="${p.step}" value="${state[p.id]}" />
+        <div class="param-slider-mount"></div>
       `;
 
-      const input = group.querySelector("input");
       const valDisplay = group.querySelector(".val");
-      updateSliderFill(input);
+      const mount = group.querySelector(".param-slider-mount");
 
-      input.addEventListener("input", (e) => {
-        state[p.id] = parseFloat(e.target.value);
-        valDisplay.textContent = state[p.id];
-        updateSliderFill(e.target);
-        markAsCustom();
-        render();
+      sliderInstances[p.id] = createSmoothSlider(mount, {
+        id: `param-${p.id}`,
+        min: p.min,
+        max: p.max,
+        step: p.step,
+        value: state[p.id],
+        onInput: (newVal) => {
+          state[p.id] = newVal;
+          valDisplay.textContent = newVal;
+          markAsCustom();
+          render();
+        },
       });
     }
 
@@ -487,16 +496,13 @@ document.getElementById("btn-reset").addEventListener("click", () => {
 document.getElementById("btn-randomize").addEventListener("click", () => {
   const newSeed = Math.floor(Math.random() * 999) + 1;
   state.seed = newSeed;
-  const el = document.getElementById("param-seed");
   const val = document.getElementById("val-seed");
-  if (el && val) {
-    el.value = newSeed;
-    val.textContent = newSeed;
-    updateSliderFill(el);
-  }
+  if (val) val.textContent = newSeed;
+  if (sliderInstances.seed) sliderInstances.seed.setValue(newSeed);
   markAsCustom();
   render();
 });
+
 
 document.getElementById("btn-copy").addEventListener("click", async (e) => {
   await navigator.clipboard.writeText(currentSVG);

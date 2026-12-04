@@ -789,6 +789,59 @@ button.primary:hover {
     white-space: nowrap;
 }
 
+/* Smooth Interpolated Slider */
+.smooth-slider {
+    position: relative;
+    width: 100%;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    outline: none;
+}
+
+.ss-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background-color: #27272a;
+    border-radius: 999px;
+}
+
+.ss-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: #d4d4d8;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.ss-thumb {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #f4f4f5;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease;
+}
+
+.smooth-slider:hover .ss-thumb,
+.smooth-slider:focus-visible .ss-thumb {
+    background-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.smooth-slider.is-dragging .ss-thumb {
+    background-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.24);
+}
 
 @media (max-width: 768px) {
     body {
