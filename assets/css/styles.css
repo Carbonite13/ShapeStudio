@@ -1,9 +1,3 @@
-/* collective imports */
-@import "./slider.css";
-@import "./sidebar.css";
-@import "./picker.css";
-@import "./check.css";
-
 :root {
     --bg: #0e0e10;
     --panel: #18181b;
