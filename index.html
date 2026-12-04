@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shape Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <aside>
+        <div class="sidebar-header">
+            <div>
+                <h1>Shape Studio</h1>
+            </div>
+            <button type="button" id="btn-reset" class="icon-btn" title="Reset all settings"
+                aria-label="Reset all settings">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="control-group">
+            <div class="control-header"><label>Pattern</label></div>
+            <div id="pattern-select"></div>
+        </div>
+
+        <div class="control-group">
+            <div class="control-header"><label>Preset</label></div>
+            <div class="preset-row">
+                <div id="preset-select" class="preset-select-wrap"></div>
+                <input type="text" id="preset-rename-input" class="preset-rename-input" placeholder="Preset name..."
+                    hidden />
+                <button type="button" id="btn-rename-preset" class="icon-btn" title="Rename & save preset"
+                    aria-label="Rename and save preset">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                        <path d="m15 5 4 4" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="dynamic-controls"></div>
+
+        <div class="color-row">
+            <div id="picker-bg"></div>
+            <div id="picker-stroke"></div>
+        </div>
+
+        <div class="export-section is-collapsed" id="export-section">
+            <button type="button" class="export-summary" id="btn-export-toggle" aria-expanded="false">
+                <span>Export</span>
+                <svg class="export-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+            <div class="export-collapse">
+                <div class="export-body">
+                    <div class="export-format-row">
+                        <div id="export-format"></div>
+                        <div id="export-scale"></div>
+                    </div>
+                    <div class="export-row">
+                        <div class="filename-row">
+                            <input type="text" id="export-filename" placeholder="shape-export" spellcheck="false"
+                                aria-label="Export filename" />
+                            <span class="file-ext" id="file-ext-label">.svg</span>
+                        </div>
+                        <button type="button" id="btn-download" class="primary icon-download-btn" title="Download file"
+                            aria-label="Download file">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="copy-row">
+                        <button type="button" id="btn-copy" title="Copy raw SVG XML for Figma or Illustrator">Copy
+                            SVG</button>
+                        <button type="button" id="btn-copy-png"
+                            title="Copy high-res PNG image for Slack, Notion, or Figma">Copy PNG (2×)</button>
+                    </div>
+                    <button type="button" id="btn-randomize">Randomize Seed</button>
+                </div>
+            </div>
+        </div>
+
+
+    </aside>
+
+
+    <main>
+        <div id="canvas-container"></div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
