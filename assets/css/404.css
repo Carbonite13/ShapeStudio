@@ -1,0 +1,162 @@
+/* Monochromatic Palette */
+:root {
+    --bg-color: #050505;
+    /* Deep black void background */
+    --text-difference: #ffffff;
+    /* Pure white required for clean difference inversion */
+    --btn-bg: #ffffff;
+    /* High-contrast white pill button */
+    --btn-text: #050505;
+    /* Deep black button label/icon */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-difference);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animated Isometric Terrain Canvas */
+#graph-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Centered Foreground Content (no isolation so children blend with canvas) */
+.container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Difference Blend Group for 404 & Subtitle */
+.text-blend-group {
+    mix-blend-mode: difference;
+    color: var(--text-difference);
+    user-select: none;
+}
+
+.error-code {
+    font-family: "Arial Black", "Impact", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(6.5rem, 19vw, 11.5rem);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.07em;
+    margin-bottom: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.error-text {
+    font-size: clamp(0.95rem, 2vw, 1.125rem);
+    font-weight: 500;
+    margin-bottom: 2.25rem;
+    max-width: 320px;
+    line-height: 1.5;
+    opacity: 0.92;
+}
+
+/* Outer Anchor: Keeps a stable 148x48 hit-box to eliminate hover-edge flickering */
+.home-btn-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 148px;
+    height: 48px;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Inner Visual Pill: Morphs smoothly inside the stable hit-box */
+.home-btn-visual {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 148px;
+    height: 48px;
+    border-radius: 9999px;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+    will-change: width, transform, box-shadow;
+    transition:
+        width 0.45s cubic-bezier(0.34, 1.36, 0.64, 1),
+        background-color 0.25s ease,
+        box-shadow 0.35s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-label {
+    white-space: nowrap;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-arrow {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-16px) scale(0.85);
+    transition:
+        opacity 0.25s ease 0.06s,
+        transform 0.4s cubic-bezier(0.34, 1.36, 0.64, 1) 0.04s;
+}
+
+/* Hover & Keyboard Focus States */
+.home-btn-wrapper:hover .home-btn-visual,
+.home-btn-wrapper:focus-visible .home-btn-visual {
+    width: 48px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.85);
+}
+
+.home-btn-wrapper:hover .btn-label,
+.home-btn-wrapper:focus-visible .btn-label {
+    opacity: 0;
+    transform: translateX(16px);
+    transition-delay: 0s;
+}
+
+.home-btn-wrapper:hover .btn-arrow,
+.home-btn-wrapper:focus-visible .btn-arrow {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+/* Active Press State */
+.home-btn-wrapper:active .home-btn-visual {
+    transform: scale(0.92);
+}

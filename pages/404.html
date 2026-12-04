@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <link rel="stylesheet" href="/assets/css/404.css">
+</head>
+
+<body>
+
+    <!-- Background Shadowed Isometric Block Terrain -->
+    <canvas id="graph-canvas"></canvas>
+
+    <!-- Main Centered Content -->
+    <main class="container">
+        <!-- Blends in difference mode directly against the isometric canvas -->
+        <div class="text-blend-group">
+            <h1 class="error-code">404</h1>
+            <p class="error-text">The page you are looking for doesn't exist or has been moved.</p>
+        </div>
+
+        <!-- Fixed-size hit-box wrapper prevents hover-shrink flickering -->
+        <a href="/" class="home-btn-wrapper" aria-label="Back Home">
+            <span class="home-btn-visual">
+                <span class="btn-label">Back Home</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </span>
+        </a>
+    </main>
+
+    <script src="/assets/js/404.js"></script>
+</body>
+
+</html>
