@@ -133,7 +133,7 @@ export default {
         const originY = height / 2 - (gridSize * cellSpan * sin30) / 2 + heightScale * 0.25;
         const baseDepth = 22;
 
-        // 1. Precompute normalized heightmap so neighbors can cast shadows
+        // Precompute normalized heightmap so neighbors can cast shadows
         const heights = Array.from({ length: gridSize }, (_, gy) =>
             Array.from({ length: gridSize }, (_, gx) => {
                 let n = fbm((gx / gridSize) * noiseScale, (gy / gridSize) * noiseScale, 3);
@@ -142,7 +142,7 @@ export default {
             })
         );
 
-        // 2. Directional face lighting weights
+        // Directional face lighting weights
         let topLight = 1.0;
         let leftLight = 0.62;
         let rightLight = 0.28;
@@ -159,7 +159,7 @@ export default {
 
         const blocks = [];
 
-        // 3. Painter's Algorithm (back-to-front)
+        // Painter's Algorithm (back-to-front)
         for (let gy = 0; gy < gridSize; gy++) {
             for (let gx = 0; gx < gridSize; gx++) {
                 const n = heights[gy][gx];

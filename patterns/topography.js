@@ -91,7 +91,7 @@ export default {
         const cellW = innerW / cols;
         const cellH = innerH / rows;
 
-        // 1. Sample 2D heightmap
+        // Sample 2D heightmap
         const grid = Array.from({ length: rows + 1 }, (_, y) =>
             Array.from({ length: cols + 1 }, (_, x) =>
                 fbm((x / cols) * scale, (y / rows) * scale, octaves)
@@ -101,7 +101,7 @@ export default {
         const entries = [];
         const interp = (v1, v2, t) => (Math.abs(v2 - v1) < 1e-6 ? 0.5 : (t - v1) / (v2 - v1));
 
-        // 2. Trace isolines via Marching Squares for each elevation threshold
+        // Trace isolines via Marching Squares for each elevation threshold
         for (let l = 1; l < levels; l++) {
             const threshold = 0.15 + (l / levels) * 0.7;
             const isIndex = indexLines === "every4" && l % 4 === 0;
@@ -183,7 +183,7 @@ export default {
             }
         }
 
-        // 3. Merge segments by weight/opacity bucket into clean compound <path> tags
+        // Merge segments by weight/opacity bucket into clean compound <path> tags
         const mergedContours = mergeByBucket(entries, (key, d) => {
             const [sw, op] = key.split("|");
             const opAttr = op && op !== "1" ? ` stroke-opacity="${op}"` : "";

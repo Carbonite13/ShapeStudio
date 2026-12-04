@@ -1,0 +1,122 @@
+/* Monochrome Checkbox & Primary Button to Match */
+input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #d4d4d8;
+    cursor: pointer;
+}
+
+button.primary {
+    background: #e4e4e7;
+    border-color: #e4e4e7;
+    color: #09090b;
+    font-weight: 600;
+}
+
+button.primary:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+#canvas-container {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--border);
+    line-height: 0;
+    width: 600px;
+    max-width: 100%;
+    background: transparent;
+}
+
+
+#canvas-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Custom Monochrome Dropdown */
+.custom-select {
+    position: relative;
+    width: 100%;
+}
+
+.cs-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid #2e2e32;
+    background-color: #1f1f23;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.cs-trigger:hover,
+.cs-trigger[aria-expanded="true"] {
+    border-color: #52525b;
+    background-color: #27272a;
+}
+
+.cs-chevron {
+    color: var(--muted);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.cs-trigger[aria-expanded="true"] .cs-chevron {
+    transform: rotate(180deg);
+}
+
+.cs-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    list-style: none;
+    padding: 4px;
+    border-radius: 6px;
+    border: 1px solid #3f3f46;
+    background-color: #18181b;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.cs-menu[hidden] {
+    display: none;
+}
+
+.cs-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #a1a1aa;
+    cursor: pointer;
+    transition: background-color 0.12s, color 0.12s;
+}
+
+.cs-option:hover {
+    background-color: #27272a;
+    color: #f4f4f5;
+}
+
+.cs-option.is-selected {
+    color: #ffffff;
+    font-weight: 500;
+    background-color: #222226;
+}
+
+.cs-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #e4e4e7;
+}

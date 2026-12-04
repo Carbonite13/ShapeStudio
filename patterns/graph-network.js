@@ -42,7 +42,7 @@ export default {
     const innerW = width - pad * 2;
     const innerH = height - pad * 2;
 
-    // 1. Build stratified grid cells for even spatial coverage
+    // Build stratified grid cells for even spatial coverage
     const cols = Math.ceil(Math.sqrt(nodeCount * (innerW / innerH)));
     const rows = Math.ceil(nodeCount / cols);
     const cellW = innerW / cols;
@@ -55,13 +55,13 @@ export default {
       }
     }
 
-    // 2. Deterministically shuffle grid cells (Fisher-Yates)
+    // Deterministically shuffle grid cells (Fisher-Yates)
     for (let i = cells.length - 1; i > 0; i--) {
       const j = Math.floor(rand() * (i + 1));
       [cells[i], cells[j]] = [cells[j], cells[i]];
     }
 
-    // 3. Blend between pure random scatter (spread = 0) and jittered cell center (spread = 1)
+    // Blend between pure random scatter (spread = 0) and jittered cell center (spread = 1)
     const nodes = Array.from({ length: nodeCount }, (_, idx) => {
       const cell = cells[idx % cells.length];
       // Jittered position within assigned cell (keeps 20% margin inside cell so neighbors don't touch)
@@ -79,7 +79,7 @@ export default {
       };
     });
 
-    // 4. Connect nearby nodes and bucket by quantized opacity
+    // Connect nearby nodes and bucket by quantized opacity
     const edgeEntries = [];
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
