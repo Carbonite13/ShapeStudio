@@ -1,0 +1,9 @@
+# environment files and secrets
+.env
+
+# cache files
+__pycache__
+*.pyc
+
+# lock files
+poetry.lock

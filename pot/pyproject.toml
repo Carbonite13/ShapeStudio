@@ -1,0 +1,55 @@
+[project]
+name = "pot"
+version = "0.1.0"
+description = "A simple HTTP serving application"
+authors = [
+    {name = "Carbonite",email = "aconitium@proton.me"}
+]
+requires-python = ">=3.14 <3.15"
+dependencies = [
+    "fastapi (>=0.165.1,<0.166.0)",
+    "uvicorn[standard] (>=0.55.0,<0.56.0)",
+    "pydantic[email] (>=2.14.4,<3.0.0)",
+    "pydantic-settings[toml] (>=2.16.4,<3.0.0)",
+    "pydantic-core (>=2.50.5,<3.0.0)",
+    "urllib3 (>=2.8.0,<3.0.0)",
+    "opentelemetry-api (>=1.46.1,<2.0.0)"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.pot]
+profile = "dev"
+
+[tool.pot.locations]
+root = "../"
+assets = "assets"
+log = "log"
+pages = "pages"
+# home = "index.html"
+
+[tool.pot.runtime]
+allow_origins = [
+    "http://localhost",
+    "https://localhost",
+    "http://0.0.0.0",
+    "http://127.0.0.1",
+]
+allow_methods = [
+    "GET",
+    "POST",
+    "HEAD",
+]
+host = "http://0.0.0.0"
+port = 9010
+
+[tool.pot.meta]
+name = "Shape Studio"
+author = "Carbonite"
+contact = "aconitium@proton.me"
+description = "Simple HTTP response server"
