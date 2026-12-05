@@ -1,0 +1,6 @@
+# agents and local config
+.agents
+.vscode
+
+.helix
+.config
