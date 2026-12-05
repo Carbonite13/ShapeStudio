@@ -1,16 +1,16 @@
-import { PATTERNS } from "./patterns/index.js";
-import { resolveParams } from "./core/schema.js";
-import { createColorPicker } from "./core/color-picker.js";
-import { createDropdown } from "./core/dropdown.js";
+import { PATTERNS } from "../../patterns/index.js";
+import { resolveParams } from "../../core/schema.js";
+import { createColorPicker } from "../../core/color-picker.js";
+import { createDropdown } from "../../core/dropdown.js";
 import {
   loadStudioState,
   saveStudioState,
   clearStudioState,
   loadPresetsMap,
   savePresetsMap,
-} from "./core/storage.js";
-import { downloadSVG, downloadRaster, copyPNGToClipboard } from "./core/exporter.js";
-import { createSmoothSlider } from "./core/slider.js";
+} from "../../core/storage.js";
+import { downloadSVG, downloadRaster, copyPNGToClipboard } from "../../core/exporter.js";
+import { createSmoothSlider } from "../../core/slider.js";
 
 const patternSelect = document.getElementById("pattern-select");
 const presetSelect = document.getElementById("preset-select");
