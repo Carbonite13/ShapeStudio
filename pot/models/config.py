@@ -152,3 +152,25 @@ class Runtime(BaseModel):
     allow_methods: Annotated[
         list[str], Field(["GET", "POST"], description="Methods to be allowed")
     ]
+
+    enable_https_redirect: Annotated[
+        bool,
+        Field(
+            True,
+            description="Flag to configure https redirection from non-https schemes",
+        ),
+    ]
+
+    trusted_hosts: Annotated[
+        list[str], Field(["*"], description="List of host:port pair strings")
+    ]
+
+    rate_limits: Annotated[str, Field("100/minute", description="n/min")]
+
+    proxy_hosts: Annotated[
+        list[HttpUrl | str],
+        Field(
+            ["127.0.0.1"],
+            description="List of allowed proxy hosts",
+        ),
+    ]

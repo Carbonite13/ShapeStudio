@@ -11,6 +11,7 @@ import logging, uvicorn
 from urllib3.util import parse_url
 
 from api.v1.routes import debugRouter, pageRouter
+from middleware import add_middlewares
 from config import config
 
 __all__ = ["create_app", "serve"]
@@ -31,6 +32,7 @@ def create_app(config: BaseSettings = config) -> FastAPI:
     )
 
     # include middlewares
+    add_middlewares(app, config)
 
     # include routers
     if app.debug:

@@ -63,6 +63,7 @@ class Config(BaseSettings):
 config = Config()  # pyright: ignore
 
 if __name__ == "__main__":
-    import pprint
+    if config.profile == "dev":
+        import pprint
 
-    pprint.pprint(config.model_dump(), indent=3)
+        pprint.pprint(config.model_dump(), indent=3)
