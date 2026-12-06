@@ -1,4 +1,4 @@
-/* home.css - landing page: 3 scroll-snapped sections, shared animated field, card gallery */
+/* home.css - landing page: 3 scroll-snapped sections, shared animated field, separate specimen & preview entities */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -8,6 +8,7 @@
 html,
 body {
   height: 100%;
+  overflow: hidden;
   background: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -29,6 +30,8 @@ body {
   position: relative;
   z-index: 1;
   height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
@@ -37,6 +40,7 @@ body {
 .panel {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -44,18 +48,16 @@ body {
   overflow: hidden;
   padding: 0 var(--space-lg);
 
-  /* gallery fills the full panel height so the 2-row card grid below fits one viewport, no scroll */
   &--gallery {
-    flex-direction: column;
-    align-items: stretch;
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-xl);
+    display: block;
+    padding: 0 var(--space-lg);
     background: var(--bg-canvas);
   }
 }
 
 .panel__content {
   position: relative;
+  z-index: 1;
   text-align: center;
   max-width: 640px;
   opacity: 0;
@@ -68,12 +70,13 @@ body {
   }
 
   &--wide {
-    max-width: var(--maxw);
+    max-width: 100%;
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
     text-align: left;
-    display: flex;
-    flex-direction: column;
+    overflow: hidden;
   }
 }
 
@@ -112,153 +115,4 @@ body {
   font-size: 13px;
   color: var(--text-secondary);
   line-height: 1.7;
-}
-
-.gallery-heading {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--space-lg);
-
-  & h2 {
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--accent-white);
-  }
-
-  & span {
-    font-size: 11px;
-    color: var(--text-secondary);
-  }
-}
-
-.pattern-grid {
-  flex: 1 1 auto;
-  min-height: 0;
-  /* lets the grid shrink inside the flex column instead of overflowing the panel */
-  display: grid;
-  /* CUSTOMIZE: desktop shows 4 columns x 2 rows (8 cards) - change column/row counts and the
-     max card width (260px) together; keep rows at 2 so everything still fits one viewport. */
-  grid-template-columns: repeat(4, minmax(0, 260px));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg);
-  justify-content: center;
-  /* centers the card block horizontally when it's narrower than the panel */
-  align-content: center;
-  /* centers it vertically too */
-
-  /* CUSTOMIZE: only the first 8 cards ever show on desktop, however many patterns are registered */
-  &> :nth-child(n + 9) {
-    display: none;
-  }
-}
-
-.pattern-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border-subtle);
-  border-radius: 0;
-  background: var(--bg-sidebar);
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-
-  /* preview zone - CUSTOMIZE: flex-basis % sets the vertical 70/30 split with .pattern-card__info below */
-  & .pattern-card__preview {
-    flex: 0 0 70%;
-    position: relative;
-    background: var(--bg-artboard);
-    overflow: hidden;
-
-    & canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  }
-
-  /* title + description zone - the remaining 30% */
-  & .pattern-card__info {
-    flex: 0 0 30%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    padding: var(--space-sm) var(--space-md);
-
-    & .pattern-card__title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    & .pattern-card__desc {
-      font-size: 11px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-  }
-
-  /* hover overlay - slides in from the left, full card height, arrow lights up after a short delay.
-     CUSTOMIZE: transform/transition for the slide speed+easing, transition-delay on the arrow for
-     how long after the slide finishes it lights up, and the background/arrow colors below. */
-  & .pattern-card__hover {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: var(--space-lg);
-    background: var(--bg-control);
-    transform: translateX(-100%);
-    transition: transform .45s cubic-bezier(.4, 0, .2, 1);
-
-    & .pattern-card__arrow {
-      font-size: 22px;
-      color: var(--text-secondary);
-      opacity: 0;
-      transition: opacity .4s ease .18s, color .4s ease .18s;
-    }
-  }
-
-  &:hover .pattern-card__hover {
-    transform: translateX(0);
-  }
-
-  &:hover .pattern-card__arrow {
-    opacity: 1;
-    color: var(--accent-white);
-  }
-
-  &--empty {
-    cursor: default;
-    border-style: dashed;
-
-    & .pattern-card__preview {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    & .pattern-card__title {
-      color: #4a4a4a;
-      font-size: 11px;
-    }
-  }
-}
-
-@media (max-width: 900px) {
-  .pattern-grid {
-    /* CUSTOMIZE: narrow layout is 2 columns x 2 rows (4 cards); widen minmax() for bigger cards */
-    grid-template-columns: repeat(2, minmax(0, 280px));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: var(--space-md);
-
-    /* CUSTOMIZE: only the first 4 cards show once this breakpoint hides the rest */
-    &> :nth-child(n + 5) {
-      display: none;
-    }
-  }
 }
