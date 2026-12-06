@@ -4,6 +4,8 @@
 # cache files
 __pycache__
 *.pyc
+*.pytest_cache
 
 # lock files
 poetry.lock
+.venv

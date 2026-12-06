@@ -1,0 +1,34 @@
+/* tokens.css - shared :root custom properties for Shape Studio (CAD-grade monochrome) */
+:root {
+  /* surfaces */
+  --bg-canvas: #0e0e0e;
+  --bg-dot: #242424;
+  --bg-sidebar: #161616;
+  --bg-control: #202020;
+  --bg-control-hover: #282828;
+  --bg-artboard: #000000;
+
+  /* borders */
+  --border-subtle: #2a2a2a;
+  --border-focus: #555555;
+
+  /* typography */
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --text-primary: #f2f2f2;
+  --text-secondary: #808080;
+  --text-inverse: #000000;
+
+  /* accents */
+  --accent-white: #ffffff;
+  --track-inactive: #333333;
+
+  /* layout & radii */
+  --sidebar-width: 272px;
+  --radius-sm: 4px;
+  --space-xs: 6px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+  --maxw: 1280px;
+}

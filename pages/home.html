@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shape Studio</title>
+  <link rel="icon" href="/assets/res/shape-studio.ico" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/home.css" />
+</head>
+<body>
+  <canvas id="field-canvas" class="field-canvas" aria-hidden="true"></canvas>
+
+  <main class="snap-container">
+    <section class="panel panel--hero" id="hero">
+      <div class="panel__content">
+        <h1 class="title">Shape Studio</h1>
+        <p class="intro">A parametric generative pattern tool &mdash; design, tune and export precise geometric artwork from a single live control surface.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--feature" id="feature">
+      <div class="panel__content">
+        <span class="eyebrow">Coming Soon</span>
+        <h2 class="feature-title">Create Patterns</h2>
+        <p class="feature-desc">An agentic pipeline that generates new pattern algorithms on demand &mdash; describe what you want, and it drafts, tunes and registers a new pattern engine for the studio.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--gallery" id="gallery">
+      <div class="panel__content panel__content--wide">
+        <div class="gallery-heading">
+          <h2>Patterns</h2>
+          <span id="pattern-count"></span>
+        </div>
+        <div class="pattern-grid" id="pattern-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/home.js"></script>
+</body>
+</html>

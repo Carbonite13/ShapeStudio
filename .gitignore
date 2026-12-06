@@ -3,3 +3,7 @@
 .config
 .helix
 .vscode
+
+# local zip files
+*.zip
+local/
