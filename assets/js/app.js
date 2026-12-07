@@ -1,4 +1,10 @@
-import { PATTERNS } from "./patterns/index.js";
+import {
+  getPatternOptions,
+  hasPattern,
+  getDefaultPatternKey,
+  loadPattern,
+  unloadActivePattern,
+} from "./patterns/index.js";
 import { resolveParams } from "./core/schema.js";
 import { createColorPicker } from "./core/color-picker.js";
 import { createDropdown } from "./core/dropdown.js";
@@ -102,9 +108,9 @@ btnExportToggle.addEventListener("click", () => {
 const DEFAULT_BG = { hex: "#000000", alpha: 1 };
 const DEFAULT_STROKE = { hex: "#FFFFFF", alpha: 1 };
 
-function buildDefaultConfig(patternKey) {
+function buildDefaultConfig(patternModule) {
   return {
-    params: resolveParams(PATTERNS[patternKey].params, {}),
+    params: resolveParams(patternModule.params, {}),
     bg: { ...DEFAULT_BG },
     stroke: { ...DEFAULT_STROKE },
   };
@@ -113,30 +119,28 @@ function buildDefaultConfig(patternKey) {
 // Hydrate presets map: { [patternKey]: { default: {...}, preset1: {...} } }
 let presetsMap = loadPresetsMap();
 
-function ensurePatternPresets(patternKey) {
+function ensurePatternPresets(patternKey, patternModule = activePattern) {
   if (!presetsMap[patternKey] || typeof presetsMap[patternKey] !== "object") {
     presetsMap[patternKey] = {};
   }
-  // Always keep "default" calibrated to #000000 / #FFFFFF + schema defaults
-  presetsMap[patternKey].default = buildDefaultConfig(patternKey);
+  if (patternModule) {
+    // Always keep "default" calibrated to #000000 / #FFFFFF + schema defaults
+    presetsMap[patternKey].default = buildDefaultConfig(patternModule);
+  }
 }
-
-Object.keys(PATTERNS).forEach(ensurePatternPresets);
-savePresetsMap(presetsMap);
-
 
 // Hydrate active session state
 const saved = loadStudioState();
-let activeKey =
-  saved?.activeKey && PATTERNS[saved.activeKey]
-    ? saved.activeKey
-    : Object.keys(PATTERNS)[0];
-let activePreset = saved?.activePreset || "default";
-let bgState = saved?.bg || { ...DEFAULT_BG };
-let strokeState = saved?.stroke || { ...DEFAULT_STROKE };
-let state = saved?.state || resolveParams(PATTERNS[activeKey].params, {});
+const hasSavedPattern = Boolean(saved?.activeKey && hasPattern(saved.activeKey));
+let activeKey = hasSavedPattern ? saved.activeKey : getDefaultPatternKey();
+let activePattern = null;
+let activePreset = hasSavedPattern ? (saved?.activePreset || "default") : "default";
+let bgState = hasSavedPattern && saved?.bg ? saved.bg : { ...DEFAULT_BG };
+let strokeState = hasSavedPattern && saved?.stroke ? saved.stroke : { ...DEFAULT_STROKE };
+let state = hasSavedPattern && saved?.state ? saved.state : {};
 let currentSVG = "";
 let isRenaming = false;
+let loadSequence = 0;
 
 filenameInput.value = saved?.filename || "";
 
@@ -160,8 +164,9 @@ function updateSliderFill(input) {
 }
 
 function getPresetOptions(patternKey) {
-  ensurePatternPresets(patternKey);
-  const names = Object.keys(presetsMap[patternKey]);
+  ensurePatternPresets(patternKey, activePattern);
+  const names = Object.keys(presetsMap[patternKey] || {});
+  if (!names.includes("default")) names.unshift("default");
   const opts = names.map((name) => ({
     label: name === "default" ? "Default" : name,
     value: name,
@@ -210,14 +215,10 @@ const strokePicker = createColorPicker(document.getElementById("picker-stroke"),
 });
 
 const patternDropdown = createDropdown(patternSelect, {
-  options: Object.entries(PATTERNS).map(([key, cfg]) => ({
-    label: cfg.name,
-    value: key,
-  })),
+  options: getPatternOptions(),
   value: activeKey,
   onChange: (newKey) => {
-    activeKey = newKey;
-    applyPreset("default");
+    switchPattern(newKey);
   },
 });
 
@@ -247,21 +248,61 @@ const presetDropdown = createDropdown(presetSelect, {
 });
 
 function applyPreset(presetName) {
+  if (!activePattern) return;
   presetsMap = loadPresetsMap();
-  ensurePatternPresets(activeKey);
+  ensurePatternPresets(activeKey, activePattern);
 
   const patternBucket = presetsMap[activeKey] || {};
   const entry = patternBucket[presetName] || patternBucket.default;
 
   activePreset = patternBucket[presetName] ? presetName : "default";
-  state = resolveParams(PATTERNS[activeKey].params, entry.params || {});
+  state = resolveParams(activePattern.params, entry.params || {});
   bgState = entry.bg ? { hex: entry.bg.hex, alpha: entry.bg.alpha ?? 1 } : { ...DEFAULT_BG };
   strokeState = entry.stroke ? { hex: entry.stroke.hex, alpha: entry.stroke.alpha ?? 1 } : { ...DEFAULT_STROKE };
 
   bgPicker.setValue(bgState);
   strokePicker.setValue(strokeState);
   refreshPresetDropdown();
-  buildControls(activeKey, state);
+  buildControls(activePattern, state);
+}
+
+/**
+ * Dynamically loads the selected pattern module, releasing any previously active module.
+ * @param {string} newKey - Target pattern key
+ * @param {Object} [opts] - Initialization options
+ * @param {string} [opts.presetName="default"] - Preset to apply after loading
+ * @param {Object|null} [opts.initialState=null] - Saved parameter state for session restore
+ */
+async function switchPattern(newKey, { presetName = "default", initialState = null } = {}) {
+  const seq = ++loadSequence;
+
+  activePattern = null;
+  sliderInstances = {};
+  dynamicControls.innerHTML = "";
+  currentSVG = "";
+  unloadActivePattern();
+
+  try {
+    const loaded = await loadPattern(newKey);
+    if (!loaded || seq !== loadSequence) return;
+
+    activeKey = newKey;
+    activePattern = loaded;
+    ensurePatternPresets(activeKey, activePattern);
+    savePresetsMap(presetsMap);
+
+    if (initialState) {
+      state = resolveParams(activePattern.params, initialState);
+      bgPicker.setValue(bgState);
+      strokePicker.setValue(strokeState);
+      refreshPresetDropdown();
+      buildControls(activePattern, state);
+    } else {
+      applyPreset(presetName);
+    }
+  } catch (err) {
+    console.error(`Failed to load pattern "${newKey}":`, err);
+  }
 }
 
 // Inline Pencil Rename & Save Flow
@@ -337,8 +378,9 @@ function commitRename() {
     return;
   }
 
+  if (!activePattern) return;
   presetsMap = loadPresetsMap();
-  ensurePatternPresets(activeKey);
+  ensurePatternPresets(activeKey, activePattern);
 
   if (
     activePreset !== "custom" &&
@@ -349,7 +391,7 @@ function commitRename() {
   }
 
   presetsMap[activeKey][rawName] = {
-    params: resolveParams(PATTERNS[activeKey].params, state),
+    params: resolveParams(activePattern.params, state),
     bg: { ...bgState },
     stroke: { ...strokeState },
   };
@@ -386,8 +428,9 @@ document.addEventListener("click", (e) => {
 
 presetRenameInput.addEventListener("blur", commitRename);
 
-function buildControls(key, initialValues = {}) {
-  const config = PATTERNS[key];
+function buildControls(config, initialValues = {}) {
+  if (!config) return;
+  sliderInstances = {};
   dynamicControls.innerHTML = "";
   state = resolveParams(config.params, initialValues);
 
@@ -462,7 +505,8 @@ function buildControls(key, initialValues = {}) {
 }
 
 function render() {
-  const config = PATTERNS[activeKey];
+  const config = activePattern;
+  if (!config) return;
   const safeState = resolveParams(config.params, state);
 
   let svg = config.generate({
@@ -528,6 +572,9 @@ document.getElementById("btn-download").addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-// Initialize UI
+// Initialize UI by dynamically loading only the active pattern
 refreshPresetDropdown();
-buildControls(activeKey, state);
+switchPattern(activeKey, {
+  presetName: activePreset,
+  initialState: hasSavedPattern ? (saved?.state || null) : null,
+});
