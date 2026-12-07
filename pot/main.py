@@ -10,7 +10,7 @@ from typing import Callable
 import logging, uvicorn
 from urllib3.util import parse_url
 
-from api.v1.routes import debugRouter, pageRouter
+from api.v1.routes import debugRouter, pageRouter, healthRouter
 from middleware import add_middlewares
 from config import config
 
@@ -35,6 +35,8 @@ def create_app(config: BaseSettings = config) -> FastAPI:
     add_middlewares(app, config)
 
     # include routers
+    app.include_router(healthRouter, prefix="/api/debug")
+    
     if app.debug:
         app.include_router(debugRouter, prefix="/api/debug")
 

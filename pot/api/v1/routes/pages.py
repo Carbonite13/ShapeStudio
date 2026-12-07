@@ -16,9 +16,8 @@ index = config.locations.home
 
 @pageRouter.get("/editor", summary="Goto the studio")
 async def goto_studio():
-    return pages / "editor.html"
-
+    return pages / "index.html"
 
 @pageRouter.get("/", summary="Goto home")
 async def goto_home():
-    return index
+    return pages / "home.html"

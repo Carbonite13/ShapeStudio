@@ -121,7 +121,7 @@ class Locations(BaseModel):
         # if home is null value, set its value to its default value
         # i.e, index.html, at the project root
         if self.home is None:
-            self.home = self.root / "index.html"
+            self.home = self.pages / "index.html"
             if not self.home.exists(follow_symlinks=False):
                 raise Exception(f"Default project root file not found")
 
