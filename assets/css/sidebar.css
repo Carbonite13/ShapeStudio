@@ -140,11 +140,13 @@
     background-color: rgba(248, 113, 113, 0.12);
 }
 
-/* Smooth Collapsible Export Section */
+/* Smooth Collapsible Export Section (Pinned to Bottom of Aside) */
 .export-section {
-    margin-top: auto;
-    padding-top: 16px;
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 16px 28px 20px;
     border-top: 1px solid var(--border);
+    background: var(--panel);
 }
 
 .export-summary {
@@ -188,11 +190,26 @@
 }
 
 .export-body {
-    overflow: hidden;
+    overflow: visible;
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding-top: 12px;
+}
+
+.export-section.is-collapsed .export-body {
+    overflow: hidden;
+}
+
+.export-section .cs-menu {
+    top: auto;
+    bottom: calc(100% + 6px);
+}
+
+@media (max-width: 768px) {
+    .export-section {
+        padding: 12px 20px 16px;
+    }
 }
 
 /* Inline Filename Input + Download Button */

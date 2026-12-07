@@ -19,20 +19,36 @@ body {
     background: var(--bg);
     color: var(--text);
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
 }
 
 aside {
     width: clamp(320px, 30vw, 460px);
+    height: 100%;
+    min-height: 0;
     flex-shrink: 0;
     background: var(--panel);
     border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    ::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.sidebar-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
     padding: 24px 28px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    overflow-y: auto;
-    overflow-x: visible;
 }
 
 h1 {
@@ -137,12 +153,34 @@ button.primary:hover {
 
 main {
     flex: 1;
+    min-width: 0;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 32px;
+    overflow: hidden;
     background-image: radial-gradient(#27272a 1px, transparent 1px);
     background-size: 20px 20px;
+}
+
+#canvas-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+#canvas-container svg {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1 / 1;
 }
 
 @media (max-width: 768px) {
@@ -152,7 +190,18 @@ main {
 
     aside {
         width: 100%;
+        flex: 0 0 58%;
+        height: 58%;
         border-right: none;
         border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-scroll {
+        padding: 16px 20px;
+    }
+
+    main {
+        flex: 1 1 42%;
+        padding: 16px;
     }
 }
