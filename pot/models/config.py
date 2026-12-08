@@ -1,9 +1,21 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, HttpUrl, Field
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    HttpUrl,
+    Field,
+    SecretStr,
+    field_validator,
+)
 from pydantic import model_validator, model_serializer
 from typing import Annotated, Self
 from pathlib import Path
+from openai import OpenAI
 
 __all__ = ["Metadata", "Locations", "Runtime"]
+
+project_root = Path(".").parent.resolve()
+server_root = Path(".").resolve()
 
 
 class Metadata(BaseModel):
@@ -174,3 +186,39 @@ class Runtime(BaseModel):
             description="List of allowed proxy hosts",
         ),
     ]
+
+
+class Agent(BaseModel):
+    agent_root: Annotated[Path, Field(default=project_root / "pot/agents/")]
+
+    # all subsequent files and locations are relative
+    # to the agent root directory
+    tasks: Annotated[
+        Path, Field("tasks.json", description="Task list json configuration json file")
+    ]
+
+    config: Annotated[
+        Path, Field(f"config.json", description="Model configuration json file")
+    ]
+
+    base_url: Annotated[
+        HttpUrl,
+        Field(
+            default="http://127.0.0.1:11434",
+            description="Base url of the agent, defaults to local ollama endpoint",
+        ),
+    ]
+
+    api_key: Annotated[
+        SecretStr,
+        Field("OLLAMA_KEY", description="API key for the platform, endpoints"),
+    ]
+
+    model: Annotated[str, Field(..., description="Name of the model to use")]
+
+    @model_validator(mode="after")
+    def model_exists(self) -> Self:
+        client = OpenAI(
+            base_url=self.base_url.encoded_string(),
+            api_key=self.api_key.get_secret_value(),
+        )

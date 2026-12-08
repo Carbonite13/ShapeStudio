@@ -17,6 +17,8 @@ dependencies = [
     "slowapi (>=0.1.10,<0.2.0)",
     "pytest (>=9.2.0,<10.0.0)",
     "httpx (>=0.29.0,<0.30.0)",
+    "openai-agents (>=0.26.2,<0.27.0)",
+    "openai (>=3.66.0,<4.0.0)",
 ]
 
 [build-system]
@@ -66,3 +68,12 @@ name = "Shape Studio"
 author = "Carbonite"
 contact = "aconitium@proton.me"
 description = "Simple HTTP response server"
+
+[tool.agents]
+agent_root = "agents"
+tasks = "agents/tasks.json"
+config = "agent/config.json"
+base_url = "http://127.0.0.1:11434/"
+api_key = "SOME RANDOM KEY"
+model = "qwen3:8b-q4_K_M"
+provider = ""
